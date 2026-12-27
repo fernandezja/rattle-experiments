@@ -1,4 +1,4 @@
-name: cI Unit tests
+name: CI unit tests
 
 on:
   push:
