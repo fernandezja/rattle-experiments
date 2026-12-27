@@ -1,0 +1,22 @@
+name: cI Unit tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        example:
+          - 01-hello-starwars-force-greeting
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Rust compatibility tests
+        shell: pwsh
+        run: ./Test-RustDialect.ps1 '${{ matrix.example }}'
