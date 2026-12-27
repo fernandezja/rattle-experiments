@@ -2,6 +2,8 @@
 
 Code Kata with #rattle language (practices, explorations, experiments, tests or just playing with code). Small samples or code katas, experiments for learning the Rattle programming language. 
 
+[![Rattle native tests](https://github.com/fernandezja/rattle-experiments/actions/workflows/ci-rattle-tests.yml/badge.svg)](https://github.com/fernandezja/rattle-experiments/actions/workflows/ci-rattle-tests.yml)
+
 ## Requirements
 
 - Docker Desktop on Windows, or Docker Engine on Linux/macOS
@@ -132,6 +134,10 @@ From the repository root, run:
 The script starts the `rust:1-bookworm` Docker image, mounts the example folder read-only, compiles `src/main.rs` and its `src/tests.rs` module with `rustc --test`, and runs the tests. It returns the test process exit code. Docker downloads the image if necessary.
 
 The example uses Rattle's Rust-compatible dialect, so Rust can check these unit tests conveniently. The Rattle slim image runs the example but does not provide the official Bazel `rattle_test` workflow. Rust test results do not validate the Rattle compiler or establish formal proofs.
+
+## Continuous integration
+
+GitHub Actions runs native Rattle tests on pushes, pull requests, and manual dispatches using the upstream Bazel `rattle_test` rule. It uses the prebuilt compiler from the community-maintained slim image and the matching upstream source revision; it does not bootstrap the compiler. A separate workflow runs the Rust compatibility tests. Add each new example to the relevant workflow's matrix, including its Bazel package and test target for native tests. The current example uses `proved = False`, so these tests do not establish formal proofs.
 
 ## What the runner does
 
