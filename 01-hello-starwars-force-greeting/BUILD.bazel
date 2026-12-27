@@ -1,0 +1,14 @@
+load("//bazel:rules.bzl", "rattle_binary", "rattle_test")
+
+rattle_binary(
+    name = "force_greeting",
+    deps = ["//library/std"],
+    proved = False,
+)
+
+rattle_test(
+    name = "force_greeting_test",
+    crate = ":force_greeting",
+    size = "small",
+    proved = False,
+)

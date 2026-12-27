@@ -3,6 +3,8 @@ fn get_starwars_force_greeting(name: &str) -> String {
 }
 
 fn main() {
-    let greeting = get_starwars_force_greeting("Yoda");
-    println!("{}", greeting);
+    println!("{}", get_starwars_force_greeting("Yoda"));
 }
+
+#[cfg(test)]
+mod tests;
