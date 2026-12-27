@@ -1,0 +1,75 @@
+# Rattle compiler outputs and generated artifacts
+/build/
+/bazel-*/
+/bazel-*
+/bazel-out/
+/bazel-bin/
+/bazel-testlogs/
+*.rti
+*.rtm
+*.rto
+*.rbc
+*.rattle
+*.proof
+*.proofs
+*.trace
+*.dump
+*.mir
+*.ll
+*.s
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+*.out
+
+# Local compiler/toolchain downloads and caches
+/.rattle/
+/rattle-cache/
+/.cache/
+/cache/
+*.tar.zst
+*.tar.gz
+*.zip
+
+# Runtime output and logs
+/logs/
+*.log
+*.pid
+*.tmp
+*.temp
+
+# Environment files and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# OS files
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Editors and IDEs
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+.idea/
+*.swp
+*.swo
+*~
+.history/
+
+# PowerShell history and transient files
+*.pshistory
