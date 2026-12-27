@@ -1,0 +1,55 @@
+# Runs native Rattle unit tests with the upstream Bazel test runner.
+name: Rattle native tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      GIT_DEFAULT_HASH: sha256
+      RATTLE_COMMIT: 3237c1496bb7566637d2bacf51c67d8c984d4e56
+      RATTLE_IMAGE: ghcr.io/nwnuyhs/rattle@sha256:b56046068a58657786bf1b00683f114d4293eb3d2b7df4f84b05204934849b1f
+    strategy:
+      matrix:
+        include:
+          - example: 01-hello-starwars-force-greeting
+            package: force_greeting
+            target: force_greeting_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: bazelbuild/setup-bazelisk@v3
+      - name: Prepare Rattle
+        shell: bash
+        run: |
+          set -euo pipefail
+          RATTLE_SOURCE="$RUNNER_TEMP/rattle-upstream"
+          grep -qw avx2 /proc/cpuinfo
+          test "$(docker run --rm --entrypoint cat "$RATTLE_IMAGE" /opt/rattle/UPSTREAM_COMMIT)" = "$RATTLE_COMMIT"
+          git init -q --object-format=sha1 "$RATTLE_SOURCE"
+          git -C "$RATTLE_SOURCE" remote add origin https://github.com/anthropics/rattle.git
+          git -C "$RATTLE_SOURCE" fetch --depth=1 origin "$RATTLE_COMMIT"
+          git -C "$RATTLE_SOURCE" checkout --detach FETCH_HEAD
+          mkdir -p "$RATTLE_SOURCE/rattle/build"
+          container_id=$(docker create "$RATTLE_IMAGE")
+          trap 'docker rm -f "$container_id" >/dev/null' EXIT
+          docker cp "$container_id:/opt/rattle/bin/rattle" "$RATTLE_SOURCE/rattle/build/rattle"
+      - name: Run native Rattle tests
+        shell: bash
+        env:
+          EXAMPLE: ${{ matrix.example }}
+          PACKAGE: ${{ matrix.package }}
+          TARGET: ${{ matrix.target }}
+        run: |
+          set -euo pipefail
+          RATTLE_SOURCE="$RUNNER_TEMP/rattle-upstream"
+          mkdir -p "$RATTLE_SOURCE/rattle/examples/$PACKAGE"
+          cp -R "$GITHUB_WORKSPACE/$EXAMPLE/src" "$GITHUB_WORKSPACE/$EXAMPLE/BUILD.bazel" "$RATTLE_SOURCE/rattle/examples/$PACKAGE/"
+          cd "$RATTLE_SOURCE/rattle"
+          bazel test --jobs=2 "//examples/$PACKAGE:$TARGET" --test_output=all

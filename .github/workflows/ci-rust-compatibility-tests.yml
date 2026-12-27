@@ -1,4 +1,5 @@
-name: CI unit tests
+# Runs unit tests with Rust to check the Rust-compatible dialect.
+name: Rust compatibility tests
 
 on:
   push:
