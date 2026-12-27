@@ -2,7 +2,12 @@
 
 Code Kata with #rattle language (practices, explorations, experiments, tests or just playing with code). Small samples or code katas, experiments for learning the Rattle programming language. 
 
-[![Rattle native tests](https://github.com/fernandezja/rattle-experiments/actions/workflows/ci-rattle-tests.yml/badge.svg)](https://github.com/fernandezja/rattle-experiments/actions/workflows/ci-rattle-tests.yml)
+
+[![Rattle native tests](https://github.com/fernandezja/rattle-experiments/actions/workflows/ci-rattle-tests.yml/badge.svg?branch=main)](https://github.com/fernandezja/rattle-experiments/actions/workflows/ci-rattle-tests.yml)
+
+[![Rust compatibility tests](https://github.com/fernandezja/rattle-experiments/actions/workflows/ci-rust-compatibility-tests.yml/badge.svg?branch=main)](https://github.com/fernandezja/rattle-experiments/actions/workflows/ci-rust-compatibility-tests.yml)
+
+
 
 ## Requirements
 
