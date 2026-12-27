@@ -21,13 +21,13 @@ docker pull ghcr.io/nwnuyhs/rattle:slim
 From the repository root, pass the relative example folder to the PowerShell runner:
 
 ```powershell
-.\Invoke-RattleSlim.ps1 ".\01-hello-starwars-force-greeting"
+.\Invoke-RattleSlim.ps1 ".\01-hello-starwars-force-greeting\src"
 ```
 
 The script detects the only `.rs` file in that folder, or a `.rt` file if no `.rs` file is present. If the folder has multiple source files, provide the filename as the second argument:
 
 ```powershell
-.\Invoke-RattleSlim.ps1 ".\01-hello-starwars-force-greeting" "hello-starwars-force-greeting.rs"
+.\Invoke-RattleSlim.ps1 ".\01-hello-starwars-force-greeting\src" "main.rs"
 ```
 
 If PowerShell blocks the local script because of the execution policy, run it for the current process with:
@@ -43,8 +43,8 @@ Then rerun the command. Docker Desktop must be running and configured for Linux 
 From the repository root, mount the example directory into the container and run its source file. This command uses POSIX shell syntax and works in Bash or Zsh:
 
 ```sh
-project_dir="01-hello-starwars-force-greeting"
-source_file="hello-starwars-force-greeting.rs"
+project_dir="01-hello-starwars-force-greeting/src"
+source_file="main.rs"
 
 docker run --rm --network none \
   --volume "$PWD/$project_dir:/src" \
@@ -112,14 +112,26 @@ chmod +x run-rattle.sh
 Then run an example:
 
 ```sh
-./run-rattle.sh "01-hello-starwars-force-greeting"
+./run-rattle.sh "01-hello-starwars-force-greeting/src"
 ```
 
 Or specify its source file:
 
 ```sh
-./run-rattle.sh "01-hello-starwars-force-greeting" "main.rs"
+./run-rattle.sh "01-hello-starwars-force-greeting/src" "main.rs"
 ```
+
+## Run unit tests on Windows
+
+From the repository root, run:
+
+```powershell
+.\Test-RustDialect.ps1
+```
+
+The script starts the `rust:1-bookworm` Docker image, mounts the example folder read-only, compiles `src/main.rs` and its `src/tests.rs` module with `rustc --test`, and runs the tests. It returns the test process exit code. Docker downloads the image if necessary.
+
+The example uses Rattle's Rust-compatible dialect, so Rust can check these unit tests conveniently. The Rattle slim image runs the example but does not provide the official Bazel `rattle_test` workflow. Rust test results do not validate the Rattle compiler or establish formal proofs.
 
 ## What the runner does
 
@@ -135,3 +147,8 @@ The runners mount only the selected example directory at `/src`, start the slim 
 ## Scope and limitations
 
 The slim image is for running examples without formal proof checking. This repository is a learning sandbox, not a production toolchain. Check the Rattle project documentation for the current language support, platform requirements, and verification workflow.
+
+
+## License
+
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
